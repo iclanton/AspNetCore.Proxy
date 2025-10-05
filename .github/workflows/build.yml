@@ -6,38 +6,37 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout!
-      uses: actions/checkout@v1
-    - name: Setup .NET Core 3.1
-      uses: actions/setup-dotnet@v1
-      with:
-        dotnet-version: '3.1'
-    - name: Setup .NET 5
-      uses: actions/setup-dotnet@v1
-      with:
-        dotnet-version: '5.0'
-    - name: Setup .NET 6
-      uses: actions/setup-dotnet@v1
-      with:
-        dotnet-version: '6.0'
-    - name: Build and run tests.
-      run: dotnet test --collect:"XPlat Code Coverage"
-    - name: Make artifacts directory.
-      run: mkdir -p artifacts
-    - name: Copy artifacts.
-      run: |
-        find . -type f -name AspNetCore.Proxy.dll -exec cp '{}' ./artifacts/. ';'
-        find . -type f -name AspNetCore.Proxy.pdb -exec cp '{}' ./artifacts/. ';'
-        find . -type f -name AspNetCore.Proxy.xml -exec cp '{}' ./artifacts/. ';'
-        find . -type f -name coverage.cobertura.xml -exec cp '{}' ./artifacts/. ';'
-    - name: Upload artifacts.
-      uses: actions/upload-artifact@master
-      with:
-        name: artifacts
-        path: artifacts
-    - name: Upload code coverage to codecov.io.
-      uses: codecov/codecov-action@v1.0.3
-      with:
-        token: ${{secrets.CODECOV_KEY}}
-        file: ./artifacts/coverage.cobertura.xml
-    
+      - name: Checkout!
+        uses: actions/checkout@v1
+      - name: Setup .NET Core 3.1
+        uses: actions/setup-dotnet@v1
+        with:
+          dotnet-version: '3.1'
+      - name: Setup .NET 5
+        uses: actions/setup-dotnet@v1
+        with:
+          dotnet-version: '5.0'
+      - name: Setup .NET 6
+        uses: actions/setup-dotnet@v1
+        with:
+          dotnet-version: '6.0'
+      - name: Build and run tests.
+        run: dotnet test --collect:"XPlat Code Coverage"
+      - name: Make artifacts directory.
+        run: mkdir -p artifacts
+      - name: Copy artifacts.
+        run: |
+          find . -type f -name AspNetCore.Proxy.dll -exec cp '{}' ./artifacts/. ';'
+          find . -type f -name AspNetCore.Proxy.pdb -exec cp '{}' ./artifacts/. ';'
+          find . -type f -name AspNetCore.Proxy.xml -exec cp '{}' ./artifacts/. ';'
+          find . -type f -name coverage.cobertura.xml -exec cp '{}' ./artifacts/. ';'
+      - name: Upload artifacts.
+        uses: actions/upload-artifact@master
+        with:
+          name: artifacts
+          path: artifacts
+      - name: Upload code coverage to codecov.io.
+        uses: codecov/codecov-action@v1.0.3
+        with:
+          token: ${{secrets.CODECOV_KEY}}
+          file: ./artifacts/coverage.cobertura.xml
